@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Quinn 🤍</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- floating butterflies (always in background, but only animate after open) -->
+    <div class="butterflies" id="butterflies"></div>
+
+    <!-- flower burst layer -->
+    <div class="flowers" id="flowers"></div>
+
+    <!-- START SCREEN -->
+    <div class="container" id="startScreen">
+        <h1>Happy Birthday Quinn 🤍</h1>
+        <p>A little surprise made just for you...</p>
+        <button id="openBtn">Open Your Birthday Letter 💌</button>
+    </div>
+
+    <!-- LETTER SCREEN -->
+    <div class="letter-screen" id="letterScreen">
+        <button id="muteBtn" aria-label="Mute music">🔊</button>
+
+        <div class="letter-card">
+            <span class="flourish">✦</span>
+            <h2>Dear Quinn,</h2>
+
+            <div class="gallery">
+                <img src="photo1.jpg" alt="Quinn photo 1">
+                <img src="photo2.jpg" alt="Quinn photo 2">
+                <img src="photo3.jpg" alt="Quinn photo 3">
+            </div>
+
+            <p class="note-text">
+                Happy birthday, my Quinn.<br><br>
+
+                I don't really know how to turn everything I feel into fancy
+                words, so I'll just say it how it is.<br><br>
+
+                You're one of those people that just make things feel better
+                without even trying. Like, even a normal day somehow feels
+                softer when you're around or when we're talking. It's not
+                loud, it's not dramatic… it's just there.<br><br>
+
+                Your smile is honestly crazy. It has that effect where it
+                just resets everything for a moment. And your laugh? Yeah…
+                that one sticks. Like it plays back in my head randomly
+                when I'm just chilling.<br><br>
+
+                You've got this calm, unique energy about you that I can't
+                really explain properly. You don't even need to try hard,
+                you just are you and somehow that's enough to stand out.<br><br>
+
+                So yeah, today I just hope you're genuinely okay. Not the
+                "I'm fine" kind of okay, but the real one. Peaceful, happy,
+                no stress, just good energy around you all day.<br><br>
+
+                You deserve that and more.<br><br>
+
+                I wish I was around to make your day special, but it is
+                what it is. I'll make it up to you when we meet, okay 😝<br><br>
+
+                Happy birthday, Quinn.
+            </p>
+
+            <p class="signature">
+                From your favorite boyfriend 😝✌️<br>
+                <span class="ps">And if anyone argues with that title…
+                tell them it's officially approved. Signed, sealed,
+                emotionally biased.</span>
+            </p>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="song.mp3" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

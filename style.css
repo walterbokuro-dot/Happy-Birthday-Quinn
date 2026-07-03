@@ -1,0 +1,369 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1a1a1a, #000000 80%);
+    color: white;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* subtle sparkle texture in the background */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.5) 50%, transparent),
+      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.4) 50%, transparent),
+      radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.3) 50%, transparent),
+      radial-gradient(1px 1px at 85% 20%, rgba(255,255,255,0.4) 50%, transparent);
+    background-size: 200px 200px;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* ===== START SCREEN ===== */
+  .container {
+    text-align: center;
+    padding: 50px 35px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+      0 0 40px rgba(255, 255, 255, 0.12),
+      inset 0 0 20px rgba(255, 255, 255, 0.03);
+    animation: fadeIn 1.4s ease;
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .container.hidden {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+    pointer-events: none;
+  }
+  
+  .container::before {
+    content: '✦';
+    display: block;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 14px;
+    letter-spacing: 4px;
+  }
+  
+  .container h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 2rem;
+    margin-bottom: 16px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ffffff, #d9d9d9, #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+  
+  .container p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+  
+  button {
+    padding: 14px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ffffff, #e8e8e8);
+    color: #111;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+  }
+  
+  button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.35);
+    letter-spacing: 2px;
+  }
+  
+  button:active {
+    transform: scale(0.95);
+  }
+  
+  /* ===== FLOWERS (pop burst on open) ===== */
+  .flowers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .flower {
+    position: absolute;
+    opacity: 0;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+    animation: pop 1.6s ease forwards;
+  }
+  
+  .flower svg,
+  .falling-flower svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0) rotate(0deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.15) rotate(15deg);
+    }
+    100% {
+      opacity: 0.9;
+      transform: scale(1) rotate(0deg) translateY(-30px);
+    }
+  }
+  
+  /* falling flowers/petals drifting down after the letter opens */
+  .falling-flower {
+    position: absolute;
+    top: -10vh;
+    opacity: 0;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+    animation: fall linear forwards;
+    --drift: 0px;
+  }
+  
+  @keyframes fall {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    10% {
+      opacity: 0.9;
+    }
+    90% {
+      opacity: 0.85;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift), 120vh) rotate(360deg);
+    }
+  }
+  
+  /* ===== BUTTERFLIES (continuous float) ===== */
+  .butterflies {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .butterfly {
+    position: absolute;
+    width: 34px;
+    height: 26px;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+  }
+  
+  .butterfly svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  
+  .wing-left {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    animation: flap 0.32s ease-in-out infinite alternate;
+  }
+  
+  .wing-right {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: flap 0.32s ease-in-out infinite alternate;
+    animation-delay: 0.02s;
+  }
+  
+  @keyframes flap {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0.32); }
+  }
+  
+  /* ===== LETTER SCREEN ===== */
+  .letter-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 3;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .letter-screen.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  .letter-card {
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    padding: 45px 30px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+    animation: fadeIn 1s ease;
+    margin: auto;
+  }
+  
+  .letter-card .flourish {
+    display: block;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+  }
+  
+  .letter-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+  
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  
+  .gallery img,
+  .gallery video {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    filter: grayscale(30%);
+    transition: filter 0.4s ease, transform 0.4s ease;
+  }
+  
+  .gallery img:hover,
+  .gallery video:hover {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+  
+  .note-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  
+  .signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .signature .ps {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  
+  #muteBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 1rem;
+    box-shadow: none;
+    z-index: 4;
+  }
+  
+  #muteBtn:hover {
+    transform: scale(1.1);
+  }
+  
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  
+  /* MOBILE */
+  @media (max-width: 480px) {
+    .container h1 {
+      font-size: 1.5rem;
+    }
+    .gallery img,
+    .gallery video {
+      width: 100px;
+      height: 100px;
+    }
+  }
